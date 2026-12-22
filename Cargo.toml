@@ -1,0 +1,22 @@
+[package]
+name = "inseego-exporter"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.87"
+license = "GPL-3.0-or-later"
+authors = ["Andrew Forgue <andrew@forgue.io>"]
+description = "Prometheus exporter for the Inseego FX2000-series 5G gateway (FW2010e)"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
+axum = "0.8"
+# Plain HTTP to the gateway only: no TLS stack, so the musl build stays pure Rust.
+reqwest = { version = "0.12", default-features = false }
+serde_json = "1"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = true
+codegen-units = 1

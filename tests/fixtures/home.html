@@ -1,0 +1,2409 @@
+<!DOCTYPE HTML>
+<!-- paulirish.com/2008/conditional-stylesheets-vs-css-hacks-answer-neither/ -->
+<!--[if lte IE 8]><html class="no-js ie8 oldie" lang="en-US"><![endif]-->
+<!--[if gt IE 8]><!--><html class="no-js" lang="en-US"><!--<![endif]-->
+	<head>
+		<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<title>FW2010e-1</title>
+		<link rel="stylesheet" type="text/css" href="/11250258/css/style.min.css?v=11250258" />
+
+
+	
+		<link rel="stylesheet" type="text/css" href="/apps_home/assets&#x2F;css&#x2F;apps_home.css?v=11250258" />
+	
+
+
+	<link rel="stylesheet" type="text/css" href="/11250258/css/statusbar.css?v=11250258" />
+
+<link rel="stylesheet" type="text/css" href="/11250258/css/app.css?v=11250258" />
+	<link rel="stylesheet" type="text/css" href="/11250258/css/override.css?v=11250258" />
+
+		
+<script type="text/javascript" src="/11250258/script/libraries/modernizr.min.js"></script>
+
+<script type="text/javascript" src="/11250258/script/jquery/jquery.js"></script>
+
+<script type="text/javascript" src="/11250258/script/jquery/jquery-ui.min.js"></script>
+
+
+<script type="text/javascript" src="/11250258/script/mifienums.js"></script>
+<script type="text/javascript" src="/11250258/script/libraries/modalPopup.min.js"></script>
+
+<script type="text/javascript" src="/11250258/script/jquery/jquery.uniform.min.js"></script>
+<script type="text/javascript" src="/11250258/script/libraries/sha.min.js"></script>
+<script type="text/javascript" src="/11250258/script/jquery/jquery.slidebutton.min.js?v=11250258"></script>
+<script type="text/javascript" src="/11250258/script/jquery/jquery.wavemaker.statusbar.min.js?v=11250258"></script>
+<script type="text/javascript" src="/11250258/script/notifications.js?v=11250258"></script>
+
+
+<script type="text/javascript">
+	/* <![CDATA[ */
+	var GLOBAL_PARAMETERS = {};
+	GLOBAL_PARAMETERS["rtl"] =  false; 
+	$(function()
+	{
+		
+		var currentYear = new Date().getFullYear();
+		$("#copyYear").html(currentYear);
+		// Init status bar
+		$.statusBar({
+			statusBars : {
+				headerStatusBar : {
+					name : "headerStatusBar",
+					structure : {
+						statusBar_roamingFemto_grp : {
+							statusBar_femto_roam : ["statusBarFemtoCellStatus", "statusBarRoaming"]
+						},
+						statusBar_activity_grp : {
+							statusBar_activity : ["statusBarTrafficStatus"]
+						},
+						statusBar_tech_grp_2 : {
+                            statusBar_tech_2 : ["statusBarSim2Technology", "statusBarSim2TechnologyText"]
+                        },
+                        statusBar_network_grp_2 : {
+                            statusBar_network_2 : ["statusBarSim2Network", "statusBarSim2NetworkID"],
+                            statusBar_rssi_2 : ["statusBarSim2SignalBars"]
+                        },
+						statusBar_sim_grp_2: {
+							statusBar_sim_2: ["statusBarSim2Status", "statusBarSim2CarrierBlockedStatus", "statusBarSim2ConnectionState"]
+						},
+						statusBar_tech_grp : {
+							statusBar_tech : ["statusBarTechnology", "statusBarTechnologyText"]
+						},
+						statusBar_network_grp : {
+							statusBar_network : ["statusBarNetwork", "statusBarNetworkID"],
+							statusBar_rssi : ["statusBarSignalBars"]							
+						},
+						statusBar_sim_grp: {
+							statusBar_sim: ["statusBarSimStatus", "statusBarSimCarrierBlockedStatus", "statusBarConnectionState"]
+						},
+						statusBar_airplane_grp : {
+							statusBar_airplane : ["statusBarAirplaneMode"]
+						},
+                        statusBar_ethernet_grp : {
+                            statusBar_ethernet : ["statusBarEthernetPortEnabled"]
+						}
+					}
+				}
+
+			},
+			simNoSimText            : 'No SIM',
+			simPinLockedText        : 'SIM is PIN locked',
+			simPukLockedText        : 'SIM is PUK locked',
+			simInvalidText          : 'Invalid SIM',
+			simRestrictedText       : 'status_bar_sim_status_restricted_sim_text',
+			simErrorText            : 'SIM error',
+			simPairLockedText       : 'status_bar_sim_status_paring_invalid_text',
+			wanNoServiceText        : 'No Service',
+			wanSearchingText        : 'Searching',
+			connectedDevicesMaxText : 'Max',
+			successCallback         : statusBarSuccess,
+			errorCallback           : statusBarError,
+			timeoutCallback         : statusBarError
+		});
+
+		if ($("html").hasClass("rtl")) {
+			$(".tooltip-help").tooltip({
+				tooltipClass: "uitooltip",
+				position: {
+					my: "right top",
+					at: "left+5 top-5"
+				},
+				open: function () {
+					$(this).removeAttr("title");
+				}
+			});
+		} else {
+		$( ".tooltip-help" ).tooltip({
+			tooltipClass: "uitooltip",
+			position: {
+				my: "left top",
+				at: "right+5 top-5"
+			},
+			open: function() {
+					$(this).removeAttr( "title" );
+			}
+		});
+		}
+		
+		
+		$(".ui-helper-hidden-accessible").css({"position": "absolute", "left":"-999em"});
+
+		var animationDuration = 100;
+		var tier1Items = $(".tier_1 #navigationTabsOne .tabitem");
+		var tier1StartPosition = 0;
+		var tier1EndPosition = 0;
+		var totalTier1TabsWidth = 0;
+		var tier1TabsWidthArray = [];
+		var tier1TabsWidth = $(".tier_1 .tabs").width();
+		var tier1HasActiveClass = false;
+		tier1Items.each(function(idx, element) {
+			tier1TabsWidthArray.push($(this).outerWidth(true));
+			totalTier1TabsWidth += $(this).outerWidth(true);
+
+			if (totalTier1TabsWidth < tier1TabsWidth) {
+				tier1EndPosition += 1;
+				if (!tier1HasActiveClass) {
+					tier1HasActiveClass = $(this).hasClass("active");
+				}
+			}
+
+		});
+
+		// if(totalTier1TabsWidth < tier1TabsWidth) {
+		// 	$("#tier1.arrow").css("display", "none");
+		// } else {
+			// $("#tier1.right-move").click(function() {
+			// 	if (tier1EndPosition != tier1TabsWidthArray.length) {
+			// 		var movableWidth = 0;
+			// 		for (var i = tier1StartPosition; i < tier1EndPosition; i++) {
+			// 			movableWidth += tier1TabsWidthArray[i];
+			// 		}
+
+			// 		tier1Items.animate({"left": "-=" + movableWidth + "px"}, animationDuration);
+
+			// 		tier1StartPosition = tier1EndPosition;
+			// 		tier1Items.each(function(idx, element) {
+			// 			if (idx == tier1StartPosition && totalTier1TabsWidth < tier1TabsWidth) {
+			// 				tier1EndPosition = tier1StartPosition + 1;
+			// 			}
+			// 		});
+			// 	}
+			// });
+
+			// $("#tier1.left-move").click(function() {
+			// 	if (tier1StartPosition != 0) {
+			// 		var movableWidth = 0;
+			// 		tier1EndPosition = tier1StartPosition;
+			// 		var newtier1StartPosition = 0;
+			// 		for (var i = tier1StartPosition - 1; i >= 0; i--) {
+			// 			if (movableWidth <= tier1TabsWidth) {
+			// 				movableWidth += tier1TabsWidthArray[i];
+			// 				newtier1StartPosition = i;
+			// 			}
+			// 		}
+
+			// 		tier1Items.animate({"left": "+=" + movableWidth + "px"}, animationDuration);
+			// 		tier1StartPosition = newtier1StartPosition;
+			// 	}
+			// });
+		// }
+
+		// if (!tier1HasActiveClass) {
+		// 	$("#tier1.right-move").trigger("click");
+		// }
+
+		// var tier2Items = $(".tier_2 #navigationTabsTwo .tabitem");
+		// var tier2StartPosition = 0;
+		// var tier2EndPosition = 0;
+		// var totalTier2TabsWidth = 0;
+		// var tier2TabsWidthArray = [];
+		// var tier2TabsWidth = $(".tier_2 .tabs").width();
+		// var tier2HasActiveClass = false;
+		// tier2Items.each(function(idx, element) {
+		// 	if (!$(this).hasClass("settings-advanced-bengal-advanced")) {
+		// 		tier2TabsWidthArray.push($(this).outerWidth(true));
+		// 		totalTier2TabsWidth += $(this).outerWidth(true);
+		// 		if (totalTier2TabsWidth < tier2TabsWidth) {
+		// 			tier2EndPosition += 1;
+		// 			if (!tier2HasActiveClass) {
+		// 				tier2HasActiveClass = $(this).hasClass("active");
+		// 			}
+		// 		}
+		// 	}
+		// });
+
+		// if(totalTier2TabsWidth < tier2TabsWidth) {
+		// 	$("#tier2.arrow").css("display", "none");
+		// } else {
+			// $("#tier2.right-move").click(function(){
+			// 	if (tier2EndPosition != tier2TabsWidthArray.length) {
+			// 		var movableWidth = 0;
+			// 		for (var i = tier2StartPosition; i < tier2EndPosition; i++) {
+			// 			movableWidth += tier2TabsWidthArray[i];
+			// 		}
+
+			// 		tier2Items.animate({"left": "-=" + movableWidth + "px"}, animationDuration);
+
+			// 		tier2StartPosition = tier2EndPosition;
+			// 		tier2Items.each(function(idx, element) {
+			// 			if (idx == tier2StartPosition && totalTier2TabsWidth < tier2TabsWidth) {
+			// 				tier2EndPosition = tier2StartPosition + 1;
+			// 			}
+			// 		});
+			// 	}
+		    // });
+		    
+		    // $("#tier2.left-move").click(function(){
+			// 	if (tier2StartPosition != 0) {
+			// 		var movableWidth = 0;
+			// 		tier2EndPosition = tier2StartPosition;
+			// 		var newtier2StartPosition = 0;
+			// 		for (var i = tier2StartPosition - 1; i >= 0; i--) {
+			// 			if (movableWidth <= tier2TabsWidth) {
+			// 				movableWidth += tier2TabsWidthArray[i];
+			// 				newtier2StartPosition = i;
+			// 			}
+			// 		}
+
+			// 		tier2Items.animate({"left": "+=" + movableWidth + "px"}, animationDuration);
+			// 		tier2StartPosition = newtier2StartPosition;
+			// 	}
+		    // });
+		// }
+
+	    // if (!tier2HasActiveClass) {
+		// 	$("#tier2.right-move").trigger("click");
+		// }
+		
+	});
+
+	
+
+	// statusBar ajax success callback.
+	function statusBarSuccess()
+	{
+		$("#status_bar").show();
+		
+	}
+
+	// statusBar ajax error/timeout callback.
+	function statusBarError()
+	{
+		$("#status_bar").hide();
+		if (typeof notifications !== "undefined") notifications.showMiFiUnreachableMessage();
+		
+	}
+
+	// Open and close mobile slide out panels.
+	function toggleMobilePanels($el, scrollToTop)
+	{
+		if (typeof scrollToTop === "undefined") scrollToTop = false;
+		var $otherPanels = $(".mobile_panel").not($el);
+		var panelWidth = "-" + $el.outerWidth(true) + "px";
+		if ($("html").hasClass("rtl")) {
+			var cssOptions = { "right" : panelWidth, "display" : "block" };
+			var animOptionsShow = { "right" : "0px" };
+			var animOptionsHide = { "right" : panelWidth };
+		} else {
+			var cssOptions = { "left" : panelWidth, "display" : "block" };
+			var animOptionsShow = { "left" : "0px" };
+			var animOptionsHide = { "left" : panelWidth };
+		}
+		if ($el.is(":hidden")) {
+			$el.css(cssOptions);
+			setTimeout(function(){
+				$el.animate(animOptionsShow, {
+					duration: 150,
+					complete : function(){
+						closeMobilePanels($otherPanels, scrollToTop);
+					}
+				});
+			}, 20);
+		} else {
+			$el.animate(animOptionsHide, {
+				duration: 150,
+				complete : function(){
+					setTimeout(function(){
+						$el.hide(0);
+					}, 20);
+					closeMobilePanels($otherPanels, scrollToTop);
+				}
+			});
+		}
+	}
+
+	// Close mobile slide out panels.
+	function closeMobilePanels($el, scrollToTop)
+	{
+		$el.each(function(i) {
+			var $myEl = $(this);
+			if (!$myEl.is(":hidden")) {
+				var panelWidth = "-" + $myEl.outerWidth(true) + "px";
+				if ($("html").hasClass("rtl")) {
+					var animOptionsHide = { "right" : panelWidth };
+				} else {
+					var animOptionsHide = { "left" : panelWidth };
+				}
+				$myEl.animate(animOptionsHide, {
+					duration: 150,
+					complete : function(){
+						setTimeout(function(){
+							$myEl.hide(0);
+							if (scrollToTop) window.scrollTo(0, 0);
+						}, 20);
+					}
+				});
+			}
+		});
+	}
+
+	// For tables that are wider than the display, we need to be able to scroll the table horizontally.
+	// This function works with a div wrapped around a table. This div uses the class "wideTableWrapper".
+	// The wrapper div needs to determine its width dynamically. This function determines this width based on the parent div.
+	function adjustWideTableWrap($wrapper, $parent)
+	{
+		var ws = $(window).width();
+		$wrapper.width($parent.width());
+		$(window).on("resize", function() {
+			if ( ws != $(window).width() ) {
+				ws = $(window).width();
+				$wrapper.width($parent.width());
+			}
+		});
+	}
+
+	$(function()
+	{
+		// Determine wideTableWrap div width dynamically.
+		adjustWideTableWrap($("div.wideTableWrap"), $("div.wideTableWrap").parents("div"));
+
+		// Add status bars to page
+		$("#status_bar").statusBar("attach", "headerStatusBar");
+		$("#mobile_status_bar").statusBar("attach", "mobileStatusBar");
+
+		// Open and close mobile menu panel.
+		// $("#toggle_mobile_menu").on("click", function(e) {
+		// 	toggleMobilePanels($("#mobile_menu"));
+		// 	$(this).toggleClass("opened closed");
+		// });
+
+		// Close Mobile Panels when help/login/logout/adminsettings/restart/messages link is clicked.
+		// $("#mobile_menu .helpLink, #mobile_menu .login, #mobile_menu .logout,  #mobile_menu .admin_settings,  #mobile_menu .restart_jetpack,  #mobile_menu #messages").on("click", function(e) {
+		// 	e.preventDefault();
+		// 	closeMobilePanels($("#mobile_menu"), false);
+		// 	$("#toggle_mobile_menu").removeClass("opened closed").addClass("closed");
+		// });
+
+		// Close mobile panels when clicking outside of them.
+		// $(document).on("click", function(e) {
+		// 	var container = $(".mobile");
+		// 	if (!container.is(e.target) // if the target of the click isn't the container...
+		// 		&& container.has(e.target).length === 0) // ... nor a descendant of the container
+		// 	{
+		// 		closeMobilePanels($("#mobile_menu"), false);
+		// 		$("#toggle_mobile_menu").removeClass("opened closed").addClass("closed");
+		// 	}
+		// });
+
+		// Hide mobile menu on window width resize, in case the menu is visible when the user changes orientation.
+		var $hamburger = $(".hamburger");
+		var $mobileMenu = $("#mobile_menu");
+		$("#hamburger:after").hide(0);
+        $hamburger.on("click", function (e) {
+            if ($("#overlay").length == 0) {
+				$('<div id="overlay" class="hidden-md" />').insertAfter('#hamburger');
+				$("#hamburger:after").show(0);
+            }
+
+            $hamburger.toggleClass("is-active");
+            if ($hamburger.hasClass('is-active')) {
+				$("html").css("overflow", "hidden");
+				$('#hamburger').css('width', '250px');
+                $('#overlay').show();
+               // console.log("active");
+                $mobileMenu.css({
+                    display: "block",
+                    width: "250px"
+		});
+            } else {
+               //console.log("Closed");
+                $mobileMenu.css({
+                    width: "0px",
+                    display: "none"
+				});
+				$('#hamburger').css('width', '');
+				$('#overlay').hide();
+				$("html").css("overflow", "inherit");
+			}
+
+			$("#mobile_menu").find("span.active").each(function () {
+				$(this).addClass("down");
+		});
+        });
+		// Close mobile panels when clicking outside of them.
+		$(document).on("click", function(e) {
+            var container = $("#hamburger");
+			if (!container.is(e.target) // if the target of the click isn't the container...
+				&& container.has(e.target).length === 0) // ... nor a descendant of the container
+			{
+                if ($hamburger.hasClass('is-active')) {
+                 //   console.log("active");
+                    $mobileMenu.css({
+                        width: "0px",
+                        display: "none"
+                    });
+					$hamburger.toggleClass("is-active");
+					$('#hamburger').css('width', '');
+                    $('#overlay').hide();
+					$("html").css("overflow", "inherit");
+                }
+			}
+		});
+
+		// Close Mobile Panels when help/login/logout/adminsettings/restart/messages link is clicked.
+		$("#mobile_menu .helpLink, #mobile_menu .login, #mobile_menu .logout,  #mobile_menu .admin_settings,  #mobile_menu .restart_jetpack,  #mobile_menu #messages").on("click", function(e) {
+			e.preventDefault();
+			if ($hamburger.hasClass('is-active')) {
+                 //   console.log("active");
+                    $mobileMenu.css({
+                        width: "0px",
+                        display: "none"
+                    });
+					$hamburger.toggleClass("is-active");
+					$('#hamburger').css('width', '');
+                    $('#overlay').hide();
+					$("html").css("overflow", "inherit");
+                }
+		});
+		
+
+		$(window).on("resize", function() {
+			if (($(window).width() <= 1024)) {
+				$("#hamburger").show();
+				if ($('.hamburger').hasClass("is-active")) {
+					$("html").css("overflow", "inherit");
+					$('#hamburger').css('width', '');
+				$("#mobile_menu").hide(0);
+				$("#toggle_mobile_menu").removeClass("opened closed").addClass("closed");
+					$(".hamburger").toggleClass("is-active");
+					if ($("#overlay").length > 0) {
+						$('#overlay').hide();
+					}
+				}
+			} else {
+				$("#mobile_menu, #hamburger").hide(0);
+			}
+		});
+
+		// Menu Accordion.
+		$("#mobile_navigation a.parent").on("click", function(e) {
+			e.preventDefault();
+			var closer = ($("html").hasClass("rtl")) ? "left" : "right";
+			var $icon = $(this).find("span.indicator");
+			var $target = $(this).next("ul");
+			var level = $target.attr("class");
+			var $siblings = $(this).closest("ul").find("ul." + level);
+			var $nonTargetSiblings = $siblings.not($target);
+			if ($target.is(":visible")) {
+				$icon.removeClass("down active").addClass(closer);
+				$target.slideUp();
+			} else {
+				$siblings.prev("a.parent").find("span.indicator").removeClass("down active").addClass(closer);
+				if ($nonTargetSiblings.length == 0) {
+					$icon.removeClass(closer + " active").addClass("down");
+					$target.slideDown();
+				} else {
+					$nonTargetSiblings.slideUp(400, function() {
+					$icon.removeClass(closer + " active").addClass("down");
+					$target.slideDown();
+					});
+				}
+			}
+		});
+
+		// Uniform Init -- We're using Uniform 2+.
+		if(jQuery.uniform) {
+			var uniEl = "select, textarea, input:not(.toggleSettingContainer input:checkbox)";
+
+			// As of Uniform 2+, only properties of $.uniform.defaults will be global.
+			$.uniform.defaults.selectAutoWidth = false;
+			$.uniform.defaults.resetSelector = 'input[type="reset"]';
+			$.uniform.defaults.fileButtonHtml = 'Browse';
+			$.uniform.defaults.fileDefaultHtml = 'No file selected';
+			$.uniform.defaults.filter = uniEl;
+
+			// Instantiate Uniform on page load.
+			$(uniEl).uniform();
+
+			// If using uniform on buttons, we need to add the button element class to the div wrapper.
+			$("button.primary").closest("div.button").addClass("primary");
+			$("button.secondary").closest("div.button").addClass("secondary");
+			$("button.multi").closest("div.button").addClass("multi");
+			$("button.cancel").closest("div.button").addClass("cancel");
+		}
+
+		// If Internet Explorer is in compatibility mode or IE7, display a warning.
+		if( (navigator.userAgent.indexOf("MSIE 7.0") > -1)
+			|| ( (document.documentMode) && (document.documentMode == 7) ) ) {
+			modalPopup.createWindow(
+				"Browser Compatibility Warning",
+				"<p>The Gateway FW2010e-1 web interface does not support Internet Explorer 7 or Compatibility Mode. Either upgrade your browser or turn Compatibility Mode off.</p>",
+				430, 300,
+				[
+					{
+						text : "OK",
+						className : "primary"
+					}
+				]
+			);
+		}
+
+		// Add events to all of our help links to open a modal popup displaying help information
+		$(document).on("click","a.helpLink, a.helpBtn, a.helpAnchor", function(e) { 
+				e.preventDefault();
+			// Add an element for help
+			var url = $(this).attr("href");		
+			var loadUrl = url.replace(/#/, " #");
+			var hw = $('<div id="help_wrapper"></div>').appendTo('body').load(loadUrl, function(response, status, xhr) {
+				if (status === "error") {
+					$(this).html("<p>Help content not found.</p>");
+				}
+
+				modalPopup.createWindow(
+					"Help",
+					$(this),
+					750, 'auto',
+					[],
+					null,
+					function() { hw.remove(); }
+				);
+			});
+		});
+
+		//Adding a class to check box parent
+		$('input[type="checkbox"]').parents('.input').addClass('m_chkbox_widthauto');
+
+		// fixedFooter(); // Call on Body Load
+		Breadcrumb();
+		$(window).bind('resize', function() {
+			// Call on Body Resize
+			//fixedFooter();
+			Breadcrumb();
+		});
+
+		function fixedFooter() 
+		{
+			var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent) ? true : false;
+			if (!isMobile) {
+				// Check #main Height and align Footer at the Bottom
+				var $mainHeight = $("#main").height();
+				if ($mainHeight <= 600) {
+					$(".footer").addClass("footer_fixed");
+					$("#main").css("padding-bottom","86px")
+				} else{
+					$(".footer").removeClass("footer_fixed");
+					$("#main").css("padding-bottom","inherit")
+				}
+			}
+		}
+		function Breadcrumb() {
+			var bodyID = $("body").attr("id");
+			if (bodyID != "apps_home") {
+		/* Breadcrumb for Mobile UI */
+		$(".breadcrumb").remove();
+				if (($(window).width() <= 1024)){
+					//Home
+					var homelinkText = $('.menu-home-mobile.first').find('a').text().split(" ").pop(); //TODO Validate with RTL
+					var home = '<a href ="/">' + homelinkText + '</a>'
+					var r = /<(\w+)[^>]*>.*<\/\1>/gi;
+					if ($("#mobile_navigation").find("li.parent.active").length > 0 ) {
+						var url = $("#mobile_navigation").find("li.parent.active").find("a.parent").attr("href");
+						var menuLink = $("#mobile_navigation").find("li.parent.active").find("a.parent").html().replace(r, "");
+					}
+					var activeParent = '<a href ="' + url + '">' + menuLink + '</a>'
+					var homeLink = "" + home + "&nbsp;&raquo;&nbsp;" + activeParent + "";
+
+					// console.log(homeLink);
+        if (!url) {
+						homeLink = home;
+        }
+        $("#pageHeadCol").append('<div class="breadcrumb">' + homeLink + '</div>');
+        var activeTab;
+        var menuLength = $("ul[id^='navigationTabs']").length;
+        if (!menuLength) {
+            activeTab = $("h1.pageHead").text();
+            $(".breadcrumb").append(' &nbsp;&raquo;&nbsp;' + activeTab + '</span>');
+        } else {
+            if (menuLength > 1) {
+                $("ul[id^='navigationTabs']").each(function (i) {
+                    if (i > 0) {
+                        activeTab = $(this).find('li.active a').html();
+                        $("h1.pageHead").html(activeTab); // Change H1 to Active Section
+                    } else {
+                        activeTab = $(this).find('li.active').html();
+                    }
+                    $(".breadcrumb").append(' &nbsp;&raquo;&nbsp;' + activeTab + '</span>');
+                });
+            } else {
+                $("ul[id^='navigationTabs']").each(function (i) {
+                    activeTab = $(this).find('li.active a').html();
+                    $(".breadcrumb").append(' &nbsp;&raquo;&nbsp;' + activeTab + '</span>');
+                    $("h1.pageHead").html(activeTab); // Change H1 to Active Section
+                });
+						}
+            }
+        }
+    }
+}
+	});
+
+/* ]]> */
+</script>
+
+
+
+
+	</head>
+	<body id="apps_home" class="tabbed_page">
+		<div id="container"  role="region" class="container">
+			<div id="container_inner">
+				<div id="" role="region" class="mt-row d-flex flex-wrap">
+					<div role="region" class="column xs-12">
+				<div class="notifications_wrapper global">
+	<script type="text/javascript">
+		/* <![CDATA[ */
+		var mifidisconnectlist = [{
+			"id" : "noResponse",
+			"title" : ' ',
+			"severity" : "critical",
+			"text" : 'Connection to the Gateway has been lost. Please check your connection to the device.'
+		}];
+		/* ]]> */
+	</script>
+</div>  
+
+
+<!--
+
+-->
+
+				<script type="text/javascript">
+	var loginStatus = 0;
+	var homeUrl = "/" 
+	var fotaAlertLoaded = 0;
+	$(function()
+	{
+		
+			
+		
+
+		$(document).ajaxSuccess(function(e, xhr, settings) {
+				if ((xhr.responseText) && (settings.dataType == "json")) {
+					try {
+						var obj = jQuery.parseJSON(xhr.responseText || "null");
+
+                                                if((typeof obj.statusData.StatusBarSoftwareUpdateStatus !== "undefined") && 
+                                                        ((obj.statusData.StatusBarSoftwareUpdateStatus === 6) || 
+                                                         (obj.statusData.StatusBarSoftwareUpdateStatus === 7) || 
+                                                         (obj.statusData.StatusBarSoftwareUpdateStatus === 10))) {
+                                                        if(typeof obj.statusData.statusBarFotaInstallStatus !== "undefined" && obj.statusData.statusBarFotaInstallStatus >= 1
+                                                                 && fotaAlertLoaded == 0) {
+                                                                showFotaDialog();
+                                                                fotaAlertLoaded = 1;
+                                                        }
+                                                }
+						if (typeof obj.loginStatus !== "undefined") {
+							var loginValue = obj.loginStatus;
+							if(loginStatus === 1 && loginValue === 0){
+								showLoginDialog('<p>Your session has expired, and you have been signed out. <br>Click OK to return to the Home screen.</p>');
+							}
+							loginStatus = obj.loginStatus;
+						}
+
+					} catch(e) {}
+				}
+		});
+		$(window).scroll(function () {
+			var scrollHeight = $(window).scrollTop();
+			//console.log(scrollHeight);
+			if (($(window).width() <= 1024) && !$('.hamburger').hasClass("is-active")) {
+				if (scrollHeight >= 5) {
+					$('#hamburger').hide(0);
+				}
+				if (scrollHeight < 5) {
+					$('#hamburger').show(0);
+				}
+			}
+		});
+	});
+
+	function showLoginDialog(msg)
+	{
+		modalPopup.createWindow('Alert', msg, 430, "auto", [{
+			text : 'Ok',
+			className : "primary",
+            trigger : function() {
+            	location.replace(homeUrl);
+
+            }
+		}], null, function(){
+                location.replace(homeUrl);
+
+        });
+	}
+
+	function showFotaDialog()
+	{
+		GLOBAL_PARAMETERS["fotaLoaded"] = true;
+		msg = "<div id='fotaAlertDiv'></div>";
+		modalPopup.createWindow('Alert', msg, 430, "auto", null,
+                        function () {
+                                $(".ui-dialog-titlebar-close").hide();
+                                $("#fotaAlertDiv").html("<p class='text-align: center'><img src='/11250258/images/black-spinner.gif' alt='' width='64'/><br><br>Software update in progress. Redirecting to software install progress page in 10 seconds…</p><br><br>");
+                        },
+                        null, false);
+                setTimeout(function(){ location.replace('/softwareupdateprogress/'); }, 10000);
+        }
+
+	/* ]]> */
+</script>
+<div id="header" role="region" class="">
+	<div class="mt-container">
+	<div id="header_inner" class="mt-row d-flex flex-wrap">
+		<div class="column md-3">
+			<nav id="hamburger" class=" hidden-md">
+				<div class="hamburger  hamburger--arrow" tabindex="0" aria-label="Menu" role="button" aria-controls="hamburger"
+					aria-expanded="true/false">
+					<div class="hamburger-box">
+						<div class="hamburger-inner"></div>
+				</div>
+
+				</div>
+				
+					<div id="mobile_menu" class="mobile mobile_panel" style="display: none; width: 0px;">
+						<div id="mobile_menu_inner">
+							<script type="text/javascript">
+	/* <![CDATA[ */
+	$(function()
+	{
+		// Monitor and update badge counts in menu.
+		var $navConnDev = $("#mobile_navigation li.connected-devices");
+		var $navSMS = $("#mobile_navigation li.messages");
+
+		$(document).ajaxSuccess(function(e, xhr, settings)
+		{
+			if((xhr.responseText) && (settings.dataType == "json")) {
+				try {
+					var obj = jQuery.parseJSON(xhr.responseText || "null");
+
+					if((typeof obj.statusData.statusBarMaxWiFiClientListSize !== "undefined") &&
+					   (typeof obj.statusData.statusBarClientListSize !== "undefined")) {
+					   	if((parseInt(obj.statusData.statusBarMaxWiFiClientListSize) != 0) && !isNaN((parseInt(obj.statusData.statusBarMaxWiFiClientListSize))) && (parseInt(obj.statusData.statusBarClientListSize) != 0) && !isNaN((parseInt(obj.statusData.statusBarClientListSize)))) {
+								var primaryClientListSize = parseInt(obj.statusData.statusBarWiFiClientListSize);
+								var guestClientListSize = parseInt(obj.statusData.statusBarGuestClientListSize);
+								var counts = "";
+								var totalAllowedClients = parseInt(obj.statusData.statusBarMaxWiFiClientListSize);
+								var totalConnectedClients = primaryClientListSize;
+								if (( typeof obj.statusData.statusBarGuestWifiEnabled !== "undefined") && (parseInt(obj.statusData.statusBarGuestWifiEnabled) > 0) ) {
+									totalConnectedClients = totalConnectedClients + guestClientListSize;
+								}
+						if (totalConnectedClients >= totalAllowedClients) {
+							updateMobileBadge($navConnDev, 'Max'); // Max
+						} else {
+							updateMobileBadge($navConnDev, totalConnectedClients);
+						}
+					}
+					}
+
+					if(typeof obj.statusData.statusBarSmsUnreadCount !== "undefined") {
+						updateMobileBadge($navSMS, obj.statusData.statusBarSmsUnreadCount);
+					}
+				} catch(e) {}
+			}
+		});
+	});
+
+	function updateMobileBadge($el, count)
+	{
+		var theCount = (count) ? count : 0;
+		var $linkWrap = $el.find(".linkWrap");
+		$linkWrap.find(".badge").remove();
+		if( (theCount > 0) || isNaN(theCount) ) {
+			$linkWrap.append('<span class="badge">' + theCount + '</span>');
+		}
+	}
+	/* ]]> */
+</script>
+
+<ul id="mobile_navigation_ext" class="level-1">
+	<li class="menuitem menu-home-mobile first">
+		<a href="/" class="linkWrap menu-home-mobile active">My Gateway Home</a>
+	</li>
+	
+		
+			<li class="login">
+				<a>Sign In</a>
+			</li>
+		
+	
+	
+	
+		<li class="admin_settings ">
+			<a>Change Password</a>
+		</li>
+	
+	<li class="restart_jetpack">
+		<a>Restart Gateway</a>
+	</li>
+	
+
+</ul>
+
+
+		
+	<ul id="mobile_navigation" class="level-1">
+		<li class="menuitem menu-home first
+			
+		">
+				<a href="&#x2F;" class="linkWrap menu-home active">
+				 Home
+				</a>
+					
+		</li>
+	
+
+		
+	
+		<li class="menuitem data-usage
+			
+		">
+				<a href="&#x2F;datausage&#x2F;" class="linkWrap data-usage">
+				 Data Usage
+				</a>
+					
+		</li>
+	
+
+		
+	
+		<li class="menuitem settings parent
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+				
+			
+		">
+				<a href="&#x2F;userpreferences&#x2F;" class="linkWrap settings parent">
+				 Settings<span class="indicator
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+				
+			
+		"></span>
+				</a>
+					
+						<ul class="level-2">
+								<li class="menuitem settings-user-preferences
+			
+		">
+										<a href="&#x2F;userpreferences&#x2F;" class="linkWrap settings-user-preferences">
+										Preferences</a>
+											
+								</li>
+							
+					
+						
+								<li class="menuitem status-updates
+			
+		">
+										<a href="&#x2F;softwareupdate&#x2F;" class="linkWrap status-updates">
+										Software Update</a>
+											
+								</li>
+							
+					
+						
+								<li class="menuitem settings-device-sysbackup
+			
+		">
+										<a href="&#x2F;backup&#x2F;" class="linkWrap settings-device-sysbackup">
+										Backup and Restore</a>
+											
+								</li>
+							
+					
+						
+								<li class="menuitem settings-advanced-sim-manager
+			
+		">
+										<a href="&#x2F;simmanager&#x2F;" class="linkWrap settings-advanced-sim-manager">
+										SIM Manager</a>
+											
+								</li>
+							
+					
+						
+								<li class="menuitem settings-advanced parent
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+		">
+										<a href="&#x2F;advanced&#x2F;" class="linkWrap settings-advanced parent">
+										Advanced<span class="indicator
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+		"></span></a>
+											
+												<ul class="level-3">
+														<li class="menuitem settings-advanced-bengal-advanced">
+															<a href="&#x2F;advanced&#x2F;" class="linkWrap settings-advanced-bengal-advanced">Advanced</a>
+														</li>
+												
+											
+												
+														<li class="menuitem settings-mobile-wwan">
+															<a href="&#x2F;networks&#x2F;" class="linkWrap settings-mobile-wwan">Cellular</a>
+														</li>
+												
+											
+												
+														<li class="menuitem settings-mobile-dns">
+															<a href="&#x2F;manualdns&#x2F;" class="linkWrap settings-mobile-dns">Manual DNS</a>
+														</li>
+												
+											
+												
+														<li class="menuitem settings-advanced-firewall">
+															<a href="&#x2F;firewall&#x2F;" class="linkWrap settings-advanced-firewall">Firewall</a>
+														</li>
+												
+											
+												
+														<li class="menuitem settings-advanced-lan">
+															<a href="&#x2F;lan&#x2F;" class="linkWrap settings-advanced-lan">LAN</a>
+														</li>
+												
+											
+												
+														<li class="menuitem settings-advanced-port-filtering">
+															<a href="&#x2F;portfiltering&#x2F;" class="linkWrap settings-advanced-port-filtering">Port Filtering</a>
+														</li>
+												
+											
+												
+														<li class="menuitem settings-advanced-port-forwarding">
+															<a href="&#x2F;portforwarding&#x2F;" class="linkWrap settings-advanced-port-forwarding">Port Forwarding</a>
+														</li>
+												
+											
+												
+														<li class="menuitem settings-advanced-inseego-connect">
+															<a href="&#x2F;inseegoconnect&#x2F;" class="linkWrap settings-advanced-inseego-connect">Inseego Connect</a>
+														</li>
+												</ul>
+											
+								</li>
+							</ul>
+					
+		</li>
+	
+
+		
+	
+		<li class="menuitem about parent
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+		">
+				<a href="&#x2F;internet&#x2F;" class="linkWrap about parent">
+				 About<span class="indicator
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+				
+				
+			
+		"></span>
+				</a>
+					
+						<ul class="level-2">
+								<li class="menuitem status-current
+			
+		">
+										<a href="&#x2F;internet&#x2F;" class="linkWrap status-current">
+										Internet Status</a>
+											
+								</li>
+							
+					
+						
+								<li class="menuitem session-log-info
+			
+		">
+										<a href="&#x2F;sessions&#x2F;" class="linkWrap session-log-info">
+										Internet Sessions</a>
+											
+								</li>
+							
+					
+						
+								<li class="menuitem status-diagnostics
+			
+		">
+										<a href="&#x2F;diagnostics&#x2F;" class="linkWrap status-diagnostics">
+										Diagnostics</a>
+											
+								</li>
+							
+					
+						
+								<li class="menuitem status-info
+			
+		">
+										<a href="&#x2F;deviceinfo&#x2F;" class="linkWrap status-info">
+										Device Info</a>
+											
+								</li>
+							
+					
+						
+								<li class="menuitem gps
+			
+		">
+										<a href="&#x2F;gps&#x2F;" class="linkWrap gps">
+										GPS</a>
+											
+								</li>
+							
+					
+						
+								<li class="menuitem status-logs
+			
+		">
+										<a href="&#x2F;logs&#x2F;" class="linkWrap status-logs">
+										Logs</a>
+											
+								</li>
+							</ul>
+					
+		</li>
+	
+
+		
+	
+		<li class="menuitem status-support last
+			
+		">
+				<a href="&#x2F;support&#x2F;" class="linkWrap status-support">
+				 Support
+				</a>
+					
+		</li>
+	</ul><!-- /#mobile-navigation -->
+
+
+			</div>
+					</div> <!-- /#mobile_menu-->
+				
+			</nav>
+			<a id="carrier_logo" href="/"
+				title="Return to My Gateway Home">
+				<img src="/11250258/images/logos/header_logo.png" alt="webui_header_logo_attr" />
+				<span class="productName">
+					<!-- -->
+				</span>
+				<span class="productNumber">
+					FW2010e-1
+				</span>
+		</a>
+		</div>
+		<div class="column md-9">
+			<div class="mt-row d-flex flex-wrap global">
+				<div class="column md-12">
+					<div id="status_area" class="hidden-xs visible-md">
+			
+							<div id="status_login" class="status clearfix hidden-xs visible-md">
+					<a id="admin_menu">
+						
+											<span id="login">
+												Sign In
+											</span>
+						
+					</a>
+					<span id="administrator" class="closed"></span>
+				</div>
+				<div class="sub_menu">
+					<script type="text/javascript">
+	var smsTitle = 'Messages'; 
+	var loginClicked = false;
+
+	$(function()
+	{
+		// Menu Accordion.
+		$("#administrator").on("click", function() 
+		{
+			showHideAdminMenu();
+		});
+
+		$("#restart_jetpack, .restart_jetpack").on("click", function() 
+		{
+			showHideAdminMenu();
+			var msg = '<p>All devices will lose their connections.</p>';
+			var url = '/restarting/';
+			var headertitle = 'Restart Device';
+			showModal(msg, url, headertitle);
+		});
+
+		$("#logout, .logout").on("click", function() 
+		{
+			if ($(".sub_menu").hasClass("active_sub_menu")) {
+					showHideAdminMenu();
+			}
+			var msg = '<p>Are you sure you want to sign out?</p>';
+			var url = '/logout/';
+			var headertitle = 'Sign Out';
+			showModal(msg, url, headertitle);
+		});
+
+		$("#sms, #messages").on("click", function() 
+		{
+			var width = 700;
+			var height = "auto";
+			showHideAdminMenu();
+			var url = '/sms/';
+			
+				var title = 'Sign In';
+				loadHtmlPage(title, url, width, height);
+			
+		});
+
+		$("#admin_settings, .admin_settings").on("click", function() 
+		{
+			var width = 700;
+			var height = "auto";
+
+			showHideAdminMenu();
+			var url = '/adminpassword/';
+			
+			
+				var title = 'Sign In';
+			
+			loadHtmlPage(title, url, width, height);
+		});
+
+		$("#login, .login").on("click", function() 
+		{
+			if(!loginClicked) {
+				loginClicked = true;
+				var width = 700;
+				var height = "auto";
+				if ($(".sub_menu").hasClass("active_sub_menu")) {
+					showHideAdminMenu();
+				}
+				var url = '/login/';
+				var title = 'Sign In';
+				var open = null;
+				var close = function() {
+					loginClicked = false;
+				}
+				loadHtmlPage(title, url, width, height, null, close);
+			}
+		});
+		
+		$(document).click(function (e) {
+			// Check if click was triggered on or within #status_login
+			if ($(e.target).closest("#status_login").length > 0) {
+				return false;
+			}
+
+			if ($(".sub_menu").hasClass("active_sub_menu")) {
+				$(".sub_menu").removeClass("active_sub_menu");
+				$("#administrator").addClass("closed").removeClass("opened");
+			}
+		});
+	});
+
+	function showHideAdminMenu()
+	{
+		if ($(".sub_menu").hasClass("active_sub_menu")) {
+			$(".sub_menu").removeClass("active_sub_menu");
+			$("#administrator").addClass("closed").removeClass("opened");
+			$("#header").css("overflow", "hidden");
+			$("a.helpLink").css("position","unset");
+		} else {
+			$(".sub_menu").addClass("active_sub_menu");
+			$("#administrator").addClass("opened").removeClass("closed");
+			$("#header").css("overflow", "visible");
+		}
+	}
+
+	function showModal(msg, url, headertitle)
+	{
+		var title = 'Confirm';
+		if (headertitle)
+			title = headertitle;
+		modalPopup.createWindow(
+			title,
+			msg,
+			430, 200,
+			[
+				{
+					text: 'Cancel',
+					className: "cancel"
+				},
+				{
+					text: 'Confirm',
+					className: "primary",
+					trigger: function(){
+						location.replace(url);
+					}
+				}
+			]
+		);
+	}
+
+	function loadHtmlPage(title, url, popupWidth, poputHeight, open, close)
+	{
+		var width = popupWidth || 900;
+		var height = poputHeight || 700;
+		var open = open || function(){};
+		var close = close || function() {};
+
+		modalPopup.loadPage(
+			title,
+			url,
+			width, 
+			height, 
+			null, 
+			open, 
+			function() {
+				close();
+				if(typeof gRedirectUrl != 'undefined'&& gRedirectUrl != ""){
+					location.replace('') 
+				}
+			},
+			true
+		);
+	}
+
+	/* ]]> */
+</script>
+<ul id="admin_navigation">
+	
+	
+		<li id="admin_settings"  > Change Password</li>
+	
+	<li id="restart_jetpack">Restart Gateway</li>
+</ul>
+
+				</div>
+			
+					</div>
+					<div id="status_bar" class=""></div>
+
+
+
+
+
+
+
+
+			</div>
+			</div>
+		</div>
+	</div><!-- /#header-inner -->
+	</div>
+</div><!-- /#header -->
+
+
+
+					</div>
+				</div>
+				<div id="main" role="main"  class="mt-container">
+					<div id="main_inner" class="clearfix mt-row d-flex flex-wrap">
+
+						<div id="sidebar"  role="region" class="left column md-3 lg-2 hidden-xs visible-md">
+							<div id="sidebar_inner">
+								<script type="text/javascript">
+	/* <![CDATA[ */
+	$(function()
+	{
+		// Monitor and update badge counts in menu.
+		var $navConnDev = $("#navigation li.connected-devices");
+		var $navSMS = $("#navigation li.messages");
+
+		$(document).ajaxSuccess(function(e, xhr, settings)
+		{
+			if((xhr.responseText) && (settings.dataType == "json")) {
+				try {
+					var obj = jQuery.parseJSON(xhr.responseText || "null");
+
+					if((typeof obj.statusData.statusBarMaxWiFiClientListSize !== "undefined") &&
+					   (typeof obj.statusData.statusBarClientListSize !== "undefined")) {
+						if((parseInt(obj.statusData.statusBarMaxWiFiClientListSize) != 0) && !isNaN((parseInt(obj.statusData.statusBarMaxWiFiClientListSize))) && (parseInt(obj.statusData.statusBarClientListSize) != 0) && !isNaN((parseInt(obj.statusData.statusBarClientListSize)))) {	 
+								var primaryClientListSize = parseInt(obj.statusData.statusBarWiFiClientListSize);
+								var guestClientListSize = parseInt(obj.statusData.statusBarGuestClientListSize);
+								var counts = "";
+								var totalAllowedClients = parseInt(obj.statusData.statusBarMaxWiFiClientListSize);
+								var totalConnectedClients = primaryClientListSize;
+								if (( typeof obj.statusData.statusBarGuestWifiEnabled !== "undefined") && (parseInt(obj.statusData.statusBarGuestWifiEnabled) > 0) ) {
+									totalConnectedClients = totalConnectedClients + guestClientListSize;
+								}
+						if (totalConnectedClients >= totalAllowedClients) {
+							updateBadge($navConnDev, 'Max'); // Max
+						} else {
+							updateBadge($navConnDev, totalConnectedClients);
+							}
+						}
+					}
+
+					if(typeof obj.statusData.statusBarSmsUnreadCount !== "undefined") {
+						updateBadge($navSMS, obj.statusData.statusBarSmsUnreadCount);
+					}
+				} catch(e) {}
+			}
+		});
+	});
+
+	function updateBadge($el, count)
+	{
+		var theCount = (count) ? count : 0;
+		var linkWrap = $el.find(".linkWrap");
+		$el.find("div.badge").remove();
+		linkWrap.removeClass("roomForBadge");
+		if( (theCount > 0) || isNaN(theCount) ) {
+			linkWrap.addClass("roomForBadge");
+			$el.prepend('<div class="badge">' + theCount + '</div>');
+		}
+	}
+	/* ]]> */
+</script>
+
+
+	<ul id="navigation" class="clearfix">
+	<li class="menuitem menu-home first
+	
+	 active
+	"><a href="&#x2F;" class="linkWrap menu-home">Home</a></li>
+	
+
+	
+	<li class="menuitem data-usage
+	
+	
+	"><a href="&#x2F;datausage&#x2F;" class="linkWrap data-usage">Data Usage</a></li>
+	
+
+	
+	<li class="menuitem settings parent
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+		
+	
+	
+	"><a href="&#x2F;userpreferences&#x2F;" class="linkWrap settings parent">Settings</a></li>
+	
+
+	
+	<li class="menuitem about parent
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+	
+	"><a href="&#x2F;internet&#x2F;" class="linkWrap about parent">About</a></li>
+	
+
+	
+	<li class="menuitem status-support last
+	
+	
+	"><a href="&#x2F;support&#x2F;" class="linkWrap status-support">Support</a></li>
+	</ul><!-- /#navigation -->
+
+
+							</div>
+						</div> <!-- /#sidebar-->
+
+						<div id="app_container" role="region" class="column  sm-12 md-9 lg-10">
+							<div id="app_inner">
+								<noscript>
+	<div id="noscript">
+		<h1>JavaScript must be Enabled</h1>
+		<p>JavaScript must be enabled in your browser.</p>
+	</div>
+</noscript>
+
+								<div id="app_content">
+									
+ 
+	
+	 
+		 
+			
+			<div id="pageHeadRow" class="clearfix">
+				<div id="pageHeadCol">
+					
+						
+							<h1 class="pageHead menu-home">Home</h1>
+						
+					
+				</div>
+				
+					<a title='Home Help' class="helpLink parent" href="&#x2F;apps_home&#x2F;help&#x2F;"></a>
+				
+			</div>
+			
+			<script type="text/javascript">
+	/* <![CDATA[ */
+
+	//
+	var retrievalStartText = $("<i/>").html('Getting usage data. Please wait...').text();
+	var retrievalErrorText = $("<i/>").html('Data Usage information is not available at this time.').text();
+
+	//convenience variables
+	var date = new Date();
+	var timeoutMaxWait;
+	var lastRequestTime = 0;
+	var delayTime = 3000; // 3 seconds
+	var retrievalDelay = 2000; // 2 seconds
+	var maxRetrievalSec = 15000; // 15 seconds
+	var stopPolling = false;
+	var barPercentage = ""
+
+	$(function()
+	{
+
+		$(document).ajaxSuccess(function(e, xhr, settings) {
+			if((xhr.responseText) && (settings.dataType == "json")){
+				try {
+					var obj = jQuery.parseJSON(xhr.responseText || "null");
+
+					var simStatusObj;
+					var connStatusObj;
+					var techObj;
+
+					if(typeof obj.statusData.isDualSimSupported != "undefined")
+					{
+						if(obj.statusData.isDualSimSupported == 1) {
+							if(obj.statusData.statusBarActiveSimSlot == 2) {
+								simStatusObj = "statusBarSim2Status";
+								connStatusObj = "statusBarSim2ConnectionState";
+								techObj = "statusBarSim2Technology";
+							} else {
+								simStatusObj = "statusBarSimStatus";
+								connStatusObj = "statusBarConnectionState";
+								techObj = "statusBarTechnology";
+							}
+						} else {
+							simStatusObj = "statusBarSimStatus";
+							connStatusObj = "statusBarConnectionState";
+							techObj = "statusBarTechnology";
+						}
+					}
+
+					if(typeof obj.statusData[simStatusObj] !== "undefined") {
+						$("#internetStatusConnectionStatus").html('Not Connected');
+						if(obj.statusData[simStatusObj] == $.uiEnums.SIMSTATUS_READY){
+							$("#simStatus").html('Ready');
+							if(typeof obj.statusData[connStatusObj] !== "undefined") {
+								switch (obj.statusData[connStatusObj]) {
+                                                                        case $.uiEnums.WANSTATE_NOSERVICE:
+                                                                        $("#internetStatusConnectionStatus").html('No Service');
+                                                                        break;
+                                                                        case $.uiEnums.WANSTATE_INITIALIZING:
+                                                                        $("#internetStatusConnectionStatus").html('Initializing');
+                                                                        break;
+                                                                        case $.uiEnums.WANSTATE_SEARCHING:
+                                                                        $("#internetStatusConnectionStatus").html('Searching');
+                                                                        break;
+                                                                        case $.uiEnums.WANSTATE_UNACTIVATED:
+                                                                        $("#internetStatusConnectionStatus").html('Not Activated');
+                                                                        break;
+                                                                        case $.uiEnums.WANSTATE_IDLE:
+                                                                        $("#internetStatusConnectionStatus").html('Ready');
+                                                                        break;
+                                                                        case $.uiEnums.WANSTATE_CONNECTING:
+                                                                        $("#internetStatusConnectionStatus").html('Connecting');
+                                                                        break;
+                                                                        case $.uiEnums.WANSTATE_DISCONNECTING:
+                                                                        $("#internetStatusConnectionStatus").html('Disconnecting');
+                                                                        break;
+                                                                        case $.uiEnums.WANSTATE_ACTIVATING:
+                                                                        $("#internetStatusConnectionStatus").html('Activation in Progress');
+                                                                        break;
+                                                                        case $.uiEnums.WANSTATE_PCO2:
+                                                                        case $.uiEnums.WANSTATE_PCO2_DISCONNECTED:
+                                                                        $("#internetStatusConnectionStatus").html('Account restricted (PCO 2)');
+                                                                        break;
+                                                                        case $.uiEnums.WANSTATE_PCO3:
+                                                                        $("#internetStatusConnectionStatus").html('Account out of credit (PCO 3)');
+                                                                        break;
+                                                                        case $.uiEnums.WANSTATE_PCO5:
+                                                                        $("#internetStatusConnectionStatus").html('Account not active (PCO 5)');
+                                                                        break;
+                                                                        /*
+                                                                        case $.uiEnums.WANSTATE_CONNECTED:
+                                                                        case $.uiEnums.WANSTATE_DORMANT:
+                                                                        $("#internetStatusConnectionStatus").html(obj.statusData.statusBarConnectionState);
+                                                                        break;
+                                                                        */
+                                                                        case $.uiEnums.WANSTATE_CONNECTED:
+                                                                        $("#internetStatusConnectionStatus").html('Connected');
+                                                                        break;
+                                                                        case $.uiEnums.WANSTATE_DORMANT:
+                                                                        $("#internetStatusConnectionStatus").html('Dormant');
+                                                                        break;
+
+                                                                        default:
+                                                                        $("#internetStatusConnectionStatus").html(obj.statusData[connStatusObj]);
+                                                                        break;
+                                                                }
+							}							
+						}
+						else if(obj.statusData[simStatusObj] == $.uiEnums.SIMSTATUS_PUK_LOCKED){
+							if ( typeof obj.statusData[connStatusObj] !== "undefined") {
+								$("#simStatus").html('SIM is PUK locked'); 
+							}
+						}
+
+						else if(obj.statusData[simStatusObj] == $.uiEnums.SIMSTATUS_PIN_LOCKED){
+							if ( typeof obj.statusData[connStatusObj] !== "undefined") {
+								$("#simStatus").html('SIM is PIN locked');
+							}
+						}
+
+						else if(obj.statusData[simStatusObj] == $.uiEnums.SIMSTATUS_NOT_FOUND){											 
+							$("#simStatus").html('No SIM');					
+						}
+						else if(obj.statusData[simStatusObj] == $.uiEnums.SIMSTATUS_ERROR){											 
+							$("#simStatus").html('SIM error');					
+						}
+					}
+
+					if(typeof obj.statusData[techObj] !== "undefined") {
+						switch (obj.statusData[techObj]) {
+							case $.uiEnums.WANTECH_NONE:
+								$("#internetStatusTechnology").html(' ');
+								break;
+							case $.uiEnums.WANTECH_WIFI:
+								$("#internetStatusTechnology").html('Wi-Fi');
+								break;
+							case $.uiEnums.WANTECH_GPRS:
+								$("#internetStatusTechnology").html('GPRS');
+								break;
+							case $.uiEnums.WANTECH_1XRTT:
+								$("#internetStatusTechnology").html('1X RTT');
+								break;
+							case $.uiEnums.WANTECH_EVDO:
+								$("#internetStatusTechnology").html('EVDO REV0');
+								break;
+							case $.uiEnums.WANTECH_UMTS:
+								$("#internetStatusTechnology").html('UMTS');
+								break;
+							case $.uiEnums.WANTECH_HSDPA:
+								$("#internetStatusTechnology").html('HSDPA');
+								break;
+							case $.uiEnums.WANTECH_EDGE:
+								$("#internetStatusTechnology").html('EDGE');
+								break;
+							case $.uiEnums.WANTECH_EVDO_REVA:
+								$("#internetStatusTechnology").html('EVDO REVA');
+								break;
+							case $.uiEnums.WANTECH_HSUPA:
+								$("#internetStatusTechnology").html('HSUPA');
+								break;
+							case $.uiEnums.WANTECH_HSPA_PLUS:
+								$("#internetStatusTechnology").html('HSPA+');
+								break;
+							case $.uiEnums.WANTECH_LTE:
+								$("#internetStatusTechnology").html('4G LTE');
+								break;
+							case $.uiEnums.WANTECH_LTE_CA:
+								$("#internetStatusTechnology").html('4G LTE CA');
+								break;
+							case $.uiEnums.WANTECH_HSPA_PLUS_DC:
+								$("#internetStatusTechnology").html('HSPA+ DC');
+								break;
+							case $.uiEnums.WANTECH_EVDO_REVB:
+								$("#internetStatusTechnology").html('EVDO REVB');
+								break;
+							case $.uiEnums.WANTECH_5G:
+                                                                $("#internetStatusTechnology").html('5G Sub6');
+                                                                break;
+                                                        case $.uiEnums.WANTECH_5G_UWB:
+                                                                $("#internetStatusTechnology").html('5G mmW');
+                                                                break;
+							case $.uiEnums.WANTECH_EVDO_EHRPD:
+								$("#internetStatusTechnology").html('eHRPD');
+								break;
+							case $.uiEnums.WANTECH_WIMAX:
+								$("#internetStatusTechnology").html('WIMAX');
+								break;
+							default:
+								$("#internetStatusTechnology").html(obj.statusData[techObj]);
+								break;
+						}
+					}
+
+
+					if(typeof obj.statusData.statusBarConnectionDuration !== "undefined") {
+						$("#internetStatusConnectedTime").text( formatConnectedDurationTime(obj.statusData.statusBarConnectionDuration) + " (dd:hh:mm:ss)");
+					}
+
+					if(typeof obj.statusData.statusBarBand !== "undefined") {
+						$("#band").html(obj.statusData.statusBarBand);
+					}
+					
+					if(typeof obj.statusData.statusBarBand !== "undefined") {
+						$("#bandwidth").html(obj.statusData.statusBarBandwidth);
+					}
+
+					if(typeof obj.statusData.statusBarPCI !== "undefined") {
+						$("#pci").html(obj.statusData.statusBarPCI);
+					}
+
+					if(typeof obj.statusData.statusBarSINR !== "undefined") {
+						$("#sinr").text(obj.statusData.statusBarSINR + " dB");
+					}
+
+					if(typeof obj.statusData.statusBarSNR !== "undefined") {
+						$("#snr").text(obj.statusData.statusBarSNR + " dB");
+					}
+
+				} catch(e) {}
+			}
+		});
+
+		/* Data Usage */
+		var statusBarSimStatus = 'Ready';
+		var simOk = "false";
+		if(statusBarSimStatus === "Ready") {
+			simOk = "true";
+		}
+
+		if(simOk == "false") {
+			dataUsageNotAvailable();
+		} else {
+			//start loop to wait for data usage info to become available
+			triggerUsageRetrieval();
+		}
+
+	});
+
+	/* Status Current */
+
+	function formatConnectedDurationTime(seconds)
+	{
+		var days = Math.floor(seconds / 86400);
+		var hours = Math.floor((seconds - (days * 86400)) / 3600);
+		var minutes = Math.floor((seconds - (days * 86400) - (hours * 3600)) / 60);
+		var seconds = seconds - (days * 86400) - (hours * 3600) - (minutes * 60);
+		var time = "";
+
+		days = (days < 10) ? "0" + days : String(days);
+		hours = (hours < 10) ? "0" + hours : String(hours);
+		minutes = (minutes < 10) ? "0" + minutes : String(minutes);
+		time += days + ":" + hours + ":" + minutes + ":";
+		time += (seconds < 10) ? "0" + seconds : String(seconds);
+
+		return time;
+	}
+
+	/* Data Usage */
+    function triggerUsageRetrieval()
+    {
+        $("#retrieval_status").addClass('loading').text(retrievalStartText);
+        $.ajax({
+            url : "/apps_home/retrieve/",
+            type : "GET",
+            dataType : "json",
+            success : function(data) {
+                maxRetrievalSec = data["maxRetrievalDuration"]*1000;
+                // Let's give some time before first checking usage
+                setTimeout(kickOff, retrievalDelay);
+            },
+            error : function(xhr, textStatus, errorThrown) {
+                //something went wrong with the trigger, simply revert to proper message
+                dataUsageNotAvailable();
+            }
+        });
+    }
+
+    function kickOff()
+    {
+        timeoutMaxWait = setTimeout(function(){
+            dataUsageNotAvailable();
+            clearTimeout(timeoutMaxWait);
+            stopPolling = true;
+        }, maxRetrievalSec);
+        backYet();
+    }
+
+    function backYet()
+    {
+        $.ajax({
+            url : "/apps_home/usageinfo/",
+            type : "GET",
+            dataType : "json",
+            timeout : maxRetrievalSec,
+            success: function(data, textStatus, xhr) {
+                // If no network connected, success event still occurs.
+                // We need to implicitly see an xhr.status greater than 0 to know we've actually made contact.
+                if ( (xhr.readyState == 4 ) && (xhr.status > 0) ) {
+                    if( (data["usageInformationAvailable"] != false)) {
+                        $("#retrieval_status").hide();
+                        clearTimeout(timeoutMaxWait);
+                        stopPolling = true;
+			$("#usageTitle").html('My Plan:' + ' ' + + data["allowance"] + ' ' + data["unit"] + ' Data Plan');
+			$("#dataUsageTitle").html('Data Usage:' + ' ' +'<span class="usage_data">' + data["remainingUsage"] + ' ' + data["unit"] + '</span> remaining');
+                        $("#usedPercentage").html('<span class="count">' + data["barPercentageRemaining"] + '%'+'</span>' );
+                        //$("#totalUsagePercentage").attr('style', 'width: ' + data["barPercentageTotalShrUsage"] + '%');
+                        $("#remainingData").html('<span class="dataInfo">' + data["remainingUsage"] + ' ' + data["unit"] +'</span>');
+                        $("#dataUsed").html(data["lineUsage"] + ' ' + data["unit"] + ' ' +'  data used' );
+                        $("#dataRemaining").html(data["remainingUsage"] + ' ' + data["unit"] +' data remaining' );
+                        $("#remainingText").html(' data remaining');
+                       // var progressPercent = $('.progress-wrap').data('progress-percent');
+                        $('.progress-wrap').data('progress-percent', 'data["barPercentageRemaining"]')
+
+                        $("#deviceUsage").html('All usage is an estimate. Billing cycle ends' + ' ' + data["cycleEndDt"]);
+                        $("#data_plan_circle_inner").html(data["daysLeft"]);
+                        if (data["daysLeft"] == 1 ){
+                            $("#data_plan_circle_outer").html('day to go');
+                        } else {
+                            $("#data_plan_circle_outer").html('days to go');
+                        }
+                        $("#data_plan_circle").show();
+                        $("#data_plan_usage_bar_col").show();
+                        barPercentage = data["barPercentageRemaining"];
+                        moveProgressBar(); //Progress Bar
+                    }
+
+                }
+            },
+            complete : function(xhr, textStatus) {
+                if(stopPolling == false) {
+                    // Long Polling, until timeout.
+                    // timeout doesn't seem to kick in if no network response is returned.
+                    // All this delay nonsense is for Window's benefit.
+                    var diff = date.getTime() - lastRequestTime;
+                    var delay = (diff > delayTime) ? 0 : delayTime - diff;
+                    lastRequestTime = date.getTime();
+                    setTimeout(backYet, delay);
+                }
+            }
+        });
+
+    }
+
+    function dataUsageNotAvailable()
+    {
+        $("#retrieval_status").removeClass('loading').text('').hide();
+        $("#retrieval_status").css("padding-top", "0px");
+        //$("#usageTitle").html('<b>Data Usage:</b>');
+        $("#deviceUsage").html('Data Usage information is not available at this time.');
+        //$("#totalUsagePercentage").attr('style', 'width: 0%');
+        $("#data_plan_circle").hide();
+        $("#data_plan_usage_bar_col").show();
+        $("#data_plan_usage_bar").hide();
+        $("#data_plan_usage_bar_col").hide();
+    }
+
+    // on browser resize...
+    $(window).resize(function() {
+        moveProgressBar();
+    });
+
+    // PROGRESS
+    function moveProgressBar() {
+     // console.log("moveProgressBar");
+        var getPercent = (barPercentage / 100);
+        var getProgressWrapWidth = $('.progress-wrap').width();
+        var progressTotal = getPercent * getProgressWrapWidth;
+        var animationLength = 2500;
+
+        // on page load, animate percentage bar to data percentage length
+        // .stop() used to prevent animation queueing
+        
+            $('.progress-bar').stop().animate({
+                left: progressTotal
+            }, animationLength);
+        
+    }
+    $('.count').each(function () {
+        $(this).prop('Counter',0).animate({
+            Counter: $(this).text()
+        }, {
+            duration: 3000,
+            easing: 'linear',
+            step: function (now) {
+                $(this).text(Math.ceil(now));
+            }
+        });
+    });
+
+	/* ]]> */
+</script>
+
+<fieldset id="home" class="clearfix">
+        <div class="ig_section ig_group">
+                <div class="ig_row">
+                        <div class="ig_col ig_8">
+                                <div id="welcome" class="ig_card">
+                                        <div class="ig_card_body">
+                                                <div class="broady">
+                                                        <div class="col device-info prod-img">
+                                                                <img src="/11250258/images/logos/Wavemaker_glamour.png" alt="Product Image">
+                                                        </div>
+                                                        <div class="col device-info">
+                                                                <fieldset id="dashboard" class="first clearfix">
+                                                                        <h3>Welcome To Your </h3>
+									<h1>FW2010e-1 Gateway</h1>
+                                                                </fieldset><!-- /#dashboard -->
+                                                        </div>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+                        <div class="ig_col ig_4">
+                                <div id="generalStatus" class="ig_card">
+                                        <h2> SIM Status </h2>
+                                        
+                                                
+                                                        <span><strong>SIM 2 (IMSI - 310260000000000, Active)</strong></span>
+                                                
+                                        
+
+                                        <div class="ig_card_body">
+                                                <fieldset>
+                                                        <div class="row clearfix">
+                                                                <div class="col label">Carrier:</div>
+                                                                <div class="col textCol" id="internetStatusNetworkName">T-Mobile</div>
+                                                        </div>
+                                                        <div class="row clearfix">
+                                                                <div class="col label">ICCID:</div>
+                                                                 <div class="col textCol" id="internetInfoICCID">8901260000000000000</div>
+                                                        </div>
+                                                        <div class="row clearfix">
+                                                                <div class="col label">IMSI:</div>
+                                                                <div class="col textCol" id="internetInfoIMSI">310260000000000</div>
+                                                        </div>
+                                                        <div class="row clearfix">
+                                                                <div class="col label">MDN:</div>
+                                                                <div class="col textCol" id="internetMDN">***********</div>
+                                                        </div>
+                                                        <div class="row clearfix">
+                                                                <div class="col label">APN:</div>
+                                                                <div class="col textCol" id="internetAPN">B2B.tmobile.com</div>
+                                                        </div>
+                                                        <div class="row clearfix">
+                                                                <div class="col label">ECGI:</div>
+                                                                <div class="col textCol" id="internetStatusECGI">0x3102600123405</div>
+                                                        </div>
+                                                        <div class="row clearfix">
+                                                                <div class="col label">PCI:</div>
+                                                                <div class="col textCol" id="pci">999</div>
+                                                        </div>
+                                                        <div class="row clearfix">
+                                                                <div class="col label">RSRP:</div>
+                                                                <div class="col textCol" id="internetStatusRSRP">-112 dBm</div>
+                                                        </div>
+                                                        <div class="row clearfix">
+                                                                <div class="col label">RSRQ:</div>
+                                                                <div class="col textCol" id="internetStatusRSRQ">-11 dBm</div>
+                                                        </div>
+                                                        
+	                                                	<div class="row clearfix">
+	                                                                <div class="col label">SNR:</div>
+	                                                                <div class="col textCol" id="snr">12 dB</div>
+	                                                        </div>
+	                                                
+                                                </fieldset>
+                                        </div>
+                                </div>
+                        </div>
+                </div>
+                <div class="ig_row">
+                        <div class="ig_col ig_8">
+                                <div id="dataUsage" class="ig_card">
+                                        <h2>
+                                                <span><b>Data Usage:</b></span>
+                                                
+                                                        
+                                                                <span><strong>SIM 2 (IMSI - 310260000000000, Active)</strong></span>
+                                                        
+                                                
+                                        </h2>
+                                        <div class="ig_card_body">
+                                                <div class="ig_row">
+                                                        <div class="ig_col ig_4">
+                                                                <div id="data_plan_circle" class="duCircleBlock" style="display: none;">
+                                                                        <div class="duCircle">
+                                                                                <div id="usedPercentage" class="percent"><span class="count"></span>%</div>
+                                                                                <div class="dataInfo"> <span id="remainingData"></span> of<span id="remainingText"></span></div>
+                                                                                <div class="remainingDaysCircleHolder">
+                                                                                        <div id="data_plan_circle_inner" class="remainingDaysCircle">
+
+                                                                                        </div>
+                                                                                </div>
+                                                                        </div>
+                                                                        <span id="data_plan_circle_outer"></span>
+                                                                </div>
+                                                        </div>
+
+                                                        <div class="ig_col ig_8">
+                                                                <div id="retrieval_status" class="usage_status"></div>
+                                                                <!-- bar -->
+                                                                <div id="data_plan_wrapper" class="progress_bar_wrapper clearfix">
+                                                                        <div id="data_plan_usage_bar_col" class="clearfix" style="display:none;">
+                                                                                <div id="status_title" class="data_usage_status clearfix"><h3 class="title" id="usageTitle"></h3></div>
+                                                                                <div id="dataUsageTitle"></div>
+                                                                                <br>
+                                                                                <div class="used"><span class="usedBox">&nbsp;</span> <span id="dataUsed"></span> </div><div class="remaining"><span class="remainingBox">&nbsp;</span> <span id="dataRemaining"></span> </div>
+                                                                                <div class="progress-wrap progress" data-progress-percent="">
+                                                                                        <div class="progress-bar progress"></div>
+                                                                                </div>
+                                                                        </div>
+                                                                        <div id="data_plan_usage_bar_footer" class="clearfix">
+                                                                                <div class="lineUsage" id="deviceUsage" x-ms-format-detection="none"></div>
+                                                                                </div>
+                                                                        </div>
+                                                                <!-- /bar -->
+                                                        </div>
+
+                                                </div>
+                                        </div>
+                                        <div class="ig_card_footer">
+                                                <a href="/datausage/" class="navigationLink">
+                                                        <img src="/assets/images/icons/navigation_arrow.png" />
+                                                </a>
+                                        </div>
+                                </div>
+                        </div>
+                        <div class="ig_col ig_4">
+                                <div id="generalInfo" class="ig_card">
+                                        <h2>
+                                                General Status
+                                        </h2>
+                                        <div class="ig_card_body">
+                                                <div class="row clearfix">
+                                                        <fieldset>
+                                                                <div class="row clearfix">
+                                                                        <div class="col label">Technology:</div>
+                                                                        <div class="col textCol" id="internetStatusTechnology">5G Sub6</div>
+                                                                </div>
+                                                                <div class="row clearfix">
+                                                                        <div class="col label">Band:</div>
+                                                                        <div class="col textCol" id="band"> n41</div>
+                                                                </div>
+                                                                <div class="row clearfix">
+                                                                        <div class="col label">Bandwidth:</div>
+                                                                        <div class="col textCol" id="bandwidth"> 100 MHz</div>
+                                                                </div>
+								<div class="row clearfix">
+                                                                        <div class="col label">WAN Status:</div>                                                                           <div class="col textCol" id="internetStatusConnectionStatus">Connected</div>
+                                                                </div>
+                                                                <div class="row clearfix">
+                                                                        <div class="col label">SIM Status:</div>
+                                                                        <div class="col textCol" id="simStatus">Ready</div>
+                                                                </div>
+                                                                <div class="row clearfix">
+                                                                        <div class="col label">FW Version:</div>
+                                                                        <div class="col textCol" id="fwVersion">SDX55MOR-2.52.2.1  1  [2021-10-07 01:19:41]</div>
+                                                                </div>
+                                                                <div class="row clearfix">
+                                                                        <div class="col label">IPv4:</div>
+                                                                        <div class="col textCol" id="internetStatusIPAddress">100.64.0.2</div>
+                                                                </div>
+                                                                <div class="row clearfix">
+                                                                        <div class="col label">IMEI:</div>
+                                                                        <div class="col textCol" id="imei">**** ***** **** ****</div>
+                                                                </div>
+                                                                <div class="row clearfix">
+                                                                        <div class="col label">MAC Address:
+                                                                        </div>
+                                                                        <div class="col textCol" id="macAddress">02:00:00:00:00:01</div>
+                                                                </div>
+                                                        </fieldset>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+                </div>
+        </div>
+</fieldset>
+ 
+		
+	
+	
+	
+
+	
+	
+	
+ 
+	
+	
+	
+	
+
+	
+	
+	
+ 
+	
+	
+	
+		
+			
+		
+	
+		
+			
+		
+	
+		
+			
+		
+	
+		
+			
+		
+	
+		
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+		
+	
+	 
+		
+	 
+		
+	 
+		
+	 
+		
+	 
+		
+	
+
+	
+	
+		
+	
+		
+	
+		
+	
+		
+	
+		
+	
+	
+		
+	
+		
+	
+		
+	
+		
+	
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+	
+ 
+	
+	
+	
+		
+			
+		
+	
+		
+			
+		
+	
+		
+			
+		
+	
+		
+			
+		
+	
+		
+			
+		
+	
+		
+			
+		
+	
+	 
+		
+	 
+		
+	 
+		
+	 
+		
+	 
+		
+	 
+		
+	
+
+	
+	
+		
+	
+		
+	
+		
+	
+		
+	
+		
+	
+		
+	
+	
+		
+	
+		
+	
+		
+	
+		
+	
+		
+	
+		
+	
+ 
+	
+	
+	
+	
+
+	
+	
+	
+
+
+								</div>
+							</div>
+						</div> <!-- /#app_container -->
+
+					</div>  <!-- /#main_inner -->
+				</div> <!-- /#main -->
+
+			</div> <!-- /#container_inner -->
+			<div id="push"></div> <!-- for sticky footer -->
+		</div> <!-- /#container -->
+
+		<div class="footer">
+	<div class="footer_inner">
+		<div class="col logo_device" class="logoDevice">
+			<a id="inseegoLogo" href="http://www.inseego.com/" title="Inseego">
+				<img src="/11250258/images/logos/footer_logo.png" alt="webui_footer_logo_attr" />
+			</a>
+		</div><!-- /.logo_device -->
+		<div class="col copyright">
+			<p>&copy; <span id="copyYear"></span> All rights reserved.</p>
+		</div><!-- /.copyright -->
+		<div class="col mifi_device">
+			<a id="inseegoUrl" href="http://www.inseego.com/" title="InseegoUrl">
+				<p id="powered">www.inseego.com</p>
+			</a>
+		</div>		
+	</div><!-- /.footer_inner -->
+</div><!-- /.footer -->
+
+	</body>
+</html>
